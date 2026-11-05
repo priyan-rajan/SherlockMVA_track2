@@ -9,11 +9,11 @@ This document walks through everything done for Track 2, step by step.
 ## Contents
 
 1. [Overview of the workflow](#1-overview-of-the-workflow)
-2. [Step 1 — Variant interpretation and the reframe](#2-step-1--variant-interpretation-and-the-reframe)
-3. [Step 2 — Structure preparation and docking-style analysis (pocket detection)](#3-step-2--structure-preparation-and-docking-style-analysis-pocket-detection)
-4. [Step 3 — Molecular dynamics, WT vs N1002K](#4-step-3--molecular-dynamics-wt-vs-n1002k)
-5. [Step 4 — Drug search (literature and regulatory scan)](#5-step-4--drug-search-literature-and-regulatory-scan)
-6. [Step 5 — Reconciliation and claim verification](#6-step-5--reconciliation-and-claim-verification)
+2. [Variant interpretation and the reframe](#2-step-1--variant-interpretation-and-the-reframe)
+3. [Structure preparation and docking-style analysis (pocket detection)](#3-step-2--structure-preparation-and-docking-style-analysis-pocket-detection)
+4. [Molecular dynamics, WT vs N1002K](#4-step-3--molecular-dynamics-wt-vs-n1002k)
+5. [Drug search (literature and regulatory scan)](#5-step-4--drug-search-literature-and-regulatory-scan)
+6. [Reconciliation and claim verification](#6-step-5--reconciliation-and-claim-verification)
 7. [Synthesis: the candidate ladder](#7-synthesis-the-candidate-ladder)
 8. [Limitations](#8-limitations)
 9. [Reproducibility and provenance](#9-reproducibility-and-provenance)
@@ -41,7 +41,7 @@ Step 1  Premature Termination Codon (PTC) / Nonsense mediated decay (NMD) analys
 
 Steps 2 and 3 are packaged as one Nextflow pipeline (`2026-10-24_bub1b-pipeline-nextflow`) with two stages: structure/druggability (env `bubdock`) and MD (env `bubmd`).
 
-## 2. Step 1 — Variant interpretation and the reframe
+## 2. Variant interpretation and the reframe
 
 ### Variants
 
@@ -88,7 +88,7 @@ The patient's own residual BUBR1 has **not been measured**. It is the missing nu
 
 ---
 
-## 3. Step 2 — Structure preparation and docking-style analysis (pocket detection)
+## 3. Structure preparation and docking-style analysis (pocket detection)
 
 **Question:** does N1002K create, or sit next to, a pocket a small molecule could occupy to stabilise the protein?
 
@@ -130,7 +130,7 @@ Reporting this as a negative result is intentional. It is the reason the submiss
 
 ---
 
-## 4. Step 3 — Molecular dynamics, WT vs N1002K
+## 4. Molecular dynamics, WT vs N1002K
 
 **Question:** is N1002K destabilising the pseudokinase domain, or is it a benign substitution?
 
@@ -184,7 +184,7 @@ Local, partial destabilisation is what a **hypomorph** looks like. That is the p
 
 ---
 
-## 5. Step 4 — Drug search (literature and regulatory scan)
+## 5. Drug search (literature and regulatory scan)
 
 **Goal:** replace model recall with verified evidence. Every shortlisted drug had its regulatory status checked, and every drug angle was anchored to a PubMed-verifiable mechanism.
 
@@ -245,7 +245,7 @@ Note that the repo `README.md` and the final report order and label these slight
 
 **The decisive experiment.** Measure BUBR1 abundance in patient cells and test readthrough with a PTC reporter. This gives the patient's residual BUBR1, which sets the required readthrough (50% minus that value).
 
-## 8. Limitations
+## 7. Limitations
 
 - Phasing is unestablished, so compound heterozygosity is a candidate, not a fact.
 - MD is a single trajectory per state in implicit solvent, lacks the KARD domain, and gives no ΔΔG.
@@ -256,7 +256,7 @@ Note that the repo `README.md` and the final report order and label these slight
 - The Nextflow pipeline's own `results/06_md` and `results/07_md_analysis` hold **empty placeholder files** from a `-stub-run`. The MD numbers above come from the earlier standalone MD analysis (`2026-10-23_bub1b-md-stability`), not from that stub output. Run the pipeline for real to regenerate them.
 - The MD, pocket and verification numbers in this document are taken from the project READMEs and the Track 2 report. They were not recomputed here.
 
-## 9. Reproducibility and provenance
+## 8. Reproducibility and provenance
 
 ```bash
 # Full pipeline (structure + MD)
@@ -274,14 +274,5 @@ python3 verify_claims.py | tee run.log
 ```
 
 Key pipeline parameters: `acc=O60566`, `kstart/kend=750/1050`, `mut_resid=1002`, `mut_aa=LYS`, `md_ns=10`, `md_threads=32`, `save_ps=100`.
-
-Analyses of record (append-only):
-
-- `2026-10-23_bub1b-virtual-docking`
-- `2026-10-23_bub1b-md-stability`
-- `2026-10-23_track2-lit-scan`
-- `2026-10-24_bub1b-pipeline-nextflow`
-- `2026-10-24_track2-reconciliation`
-- `2026-10-20_bub1b-missense-functional-prediction`
 
 External sources: AlphaFold DB, UniProt O60566, Ensembl REST, NCBI E-utilities (PMIDs cited inline), Wikipedia API.
