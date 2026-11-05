@@ -20,7 +20,7 @@ This document walks through everything done for Track 2, step by step.
 
 ---
 
-## 1. Biological mechanism involving BUB1B in eukaryotic cells
+## 1. Overview of the workflow
 
 
 ```
