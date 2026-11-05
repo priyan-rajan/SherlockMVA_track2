@@ -1,6 +1,7 @@
-# sherlockMVA Track 2 — Structure, molecular dynamics and drug search for *BUB1B*-related MVA
+# Structure, molecular dynamics and drug repurposing strategies for *BUB1B*-related MVA
+## Track 2 of Rare disease Real Kid hackathon by Team SherlockMVA
 
-The goal of this study is to develop drug repurposing strategies for a single patient with mosaic variegated aneuploidy syndrome 1 (MVA1). WGS analysis revealed candidate compound heterozygous variants in *BUB1B*.
+The goal of this study is to study the mechanisms of MVA causal variants and develop drug repurposing strategies for a single patient with mosaic variegated aneuploidy syndrome 1 (MVA1). WGS analysis revealed candidate compound heterozygous variants in *BUB1B*.
 This document walks through everything done for Track 2, step by step.
 
 ---
