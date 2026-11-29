@@ -166,6 +166,8 @@ Reporting this as a negative result is intentional. It is the reason the submiss
 - The side chain loses about sixteen packing contacts and goes from buried to exposed on average.
 - The signal was already present at 2.7 ns and persisted to 10.5 ns.
 - The affected patch is contiguous and sits just N-terminal to the PLK1 site T1008.
+- N1002K swaps an uncharged polar residue for a basic, positively charged one inside a hydrophobic helix in the C-lobe — classic recipe for local destabilization or an altered electrostatic surface near the activation-loop/substrate-binding side of the kinase.
+- Being close to the PLK1-regulated T1008 means it could plausibly affect checkpoint kinase activation, not just folding.
 
 The SASA ranges in the two states do not overlap across the 105 frames. This is why the difference in means can be trusted, even though individual frames vary widely.
 

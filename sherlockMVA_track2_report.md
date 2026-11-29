@@ -161,6 +161,14 @@ average**.
 The affected patch is contiguous and sits immediately N-terminal to the **PLK1 site T1008**.
 The signal was already present at 2.7 ns and persisted at 10.5 ns.
 
+Two further mechanistic points follow from the local chemistry of the substitution:
+
+- **N1002K swaps an uncharged polar residue for a basic, positively charged one inside a
+  hydrophobic helix in the C-lobe** — classic recipe for local destabilization or an altered
+  electrostatic surface near the activation-loop/substrate-binding side of the kinase.
+- **Being close to the PLK1-regulated T1008 means it could plausibly affect checkpoint kinase
+  activation, not just folding.**
+
 > **These are trajectory means, not single numbers — and that matters for how the animation
 > reads.** Residue-1002 SASA is measured every frame and moves a lot: WT runs **11–62 Å²**, N1002K
 > runs **73–163 Å²** across the same 105 frames. The two ranges do not overlap, which is why the
