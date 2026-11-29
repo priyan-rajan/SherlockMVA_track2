@@ -190,10 +190,71 @@ Two consequences follow. First, the mutant is *destabilised*. Second, the destab
 *local and partial*, which is consistent with a **hypomorph** — exactly what allele B needs to be
 for this genotype to be survivable at all.
 
-**Caveats, stated plainly:** a single trajectory per state; implicit solvent; no KARD domain
-in the model (so inter-domain effects are invisible); part of the ΔSASA is simply the larger
-lysine side chain; and this is not a ΔΔG. Replicates and free-energy calculations, plus
+**Caveats, stated plainly:** a single trajectory per state; implicit solvent; part of the
+ΔSASA is simply the larger lysine side chain; and this is not a ΔΔG. Replicates and free-energy calculations, plus
 wet-lab measurement of BubR1 abundance and stability, would be needed to make it decisive.
+
+### 3.4 The KARD–kinase interface: N1002K rewires contacts without breaking the domain
+
+The pseudokinase construct (750–1050) contains the **KARD domain** (kinetochore-binding/
+autonomous-regulatory region, residues **985–1050** of O60566), so the same 10.5 ns WT/N1002K
+trajectories can be used to ask a second question the per-residue packing analysis above cannot:
+**does N1002K disrupt the interface between the KARD and the kinase domain (750–984)?**
+Full detail: `analysis/2026-11-28_kard-interface-md/`.
+
+**Method.** KARD (985–1050) and kinase-domain (750–984) residue sets were defined on the same
+models; per frame, a residue pair was counted as in contact when any heavy-atom pair lies within
+**4.5 Å**. Reported are contact counts, KARD–kinase centroid distance, and interface Cα RMSD
+(aligned on the kinase core 766–984), all as means over the 105 frames.
+
+| Quantity (WT → N1002K) | WT | N1002K | Δ |
+|---|---|---|---|
+| KARD–kinase heavy-atom contacts (mean, 10.5 ns) | 3713 ± 255 | 3349 ± 246 | **≈ −364 (~10% fewer)** |
+| KARD–kinase centroid distance | 17.1 Å | 16.8 Å | −0.3 Å |
+| Interface Cα RMSD (aligned on 766–984) | 2.40 Å | 2.31 Å | −0.09 Å |
+
+The mutant makes ~10% fewer KARD–kinase contacts, but the global interface geometry is
+unchanged — the domains do not separate or misalign. The effect is a **rewiring of the
+residue-level contact network**, centred on residue 1002:
+
+- **Lost in N1002K:** 1002–978 (Δ −1.00), 1023–902 (−0.91), 1020–902 (−0.82), 1000–956 (−0.79).
+  In WT, N1002 makes persistent contacts with 977/978 (atom-pair persistence ≈ 1.0); in the
+  mutant these weaken (977 max ≈ 0.76) and new contacts appear with 950.
+- **Gained in N1002K:** 1001–977 (+0.82), 1035–893 (+0.76), 1001–941 (+0.55), 996–957 (+0.52);
+  at the >0.2 persistence-delta level one new contact appears: **996–961 (0 → 0.29)**.
+
+![Figure 3c — Δcontact-persistence heatmap, KARD × kinase residues, WT minus N1002K (red = lost,
+green = gained; row 1002 outlined).
+(`figures/kard_contact_map_delta.png`)](figures/kard_contact_map_delta.png)
+
+**Figure 3c.** Residue-level contact rewiring across the interface. Data:
+`figures/kard_interface_contacts.tsv`.
+
+![Figure 3d — Discovery-Studio-style bipartite schematic of strongly changed KARD–kinase contacts
+(|Δ| > 0.40; line width ∝ |Δ|; largest contacts labelled). Residue 1002 is on the KARD side.
+(`figures/kard_1002_interaction_diagram.png`)](figures/kard_1002_interaction_diagram.png)
+
+**Figure 3d.** The rewiring is concentrated around residue 1002 and a handful of partner
+residues (978, 902, 956, 977, 893), not spread across the interface.
+
+![Figure 3e — Static 3D view of the WT final frame with changed contacts drawn residue-centre to
+residue-centre. An interactive 3Dmol.js viewer (WT and N1002K side by side, lost contacts red,
+gained green, residue 1002 orange) is at `figures/kard_3d_contacts_viewer.html`.
+(`figures/kard_3d_contacts_static.png`)](figures/kard_3d_contacts_static.png)
+
+**Figure 3e.** Spatial context: the changed contacts cluster in a compact patch of the
+KARD–kinase interface adjacent to the variant site.
+
+**Interpretation.** N1002K perturbs the local, 1002-centred contact network of the KARD–kinase
+interface — including contacts to the region immediately N-terminal to **PLK1 site T1008** —
+without destabilising the interface as a whole. This is consistent with §3.2: a **local and
+partial** perturbation, again in the direction of a hypomorph, and it adds a second mechanism
+(interface rewiring) to the local-packing-loss mechanism already established.
+
+**Caveats:** same trajectory caveats as §3.3 (single trajectory per state, implicit solvent);
+with 105 frames, one frame = 0.095 persistence, so per-residue deltas below ≈0.4 are within
+noise — the schematic and 3D views therefore use |Δ| > 0.40; KARD boundaries are taken from the
+UniProt annotation of O60566 and are model-based (AlphaFold), not experimentally resolved.
 
 ---
 
